@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3dcd7">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://*.goatcounter.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://abacus.jasoncameron.dev; form-action 'none'; base-uri 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{--rose:#f3dcd7;--rose2:#e3b9b3;--beige:#f3eadf;--ink:#43292d;--soft:#7d6163;--wine:#6b3a42;--gold:#b98f4c;--line:#ecdfd6;--serif:Italiana,Didot,Georgia,serif}
@@ -15,19 +15,19 @@
 body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:16px/1.5 Figtree,system-ui,sans-serif}
 h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:25px}p{margin:0}
 button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-header{background:var(--rose);padding:max(28px,env(safe-area-inset-top)) 16px 28px}
-.wrap{max-width:1000px;margin:auto}main{padding:26px 16px 60px}
+.wrap{max-width:1032px;margin:auto;padding-inline:16px}
+header{background:var(--rose);padding-block:max(28px,env(safe-area-inset-top)) 28px}main{padding-block:26px 60px}
 .soft{color:var(--soft);font-size:15px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:10px}
 .btn{min-height:46px;padding:10px 20px;border:1px solid var(--rose2);border-radius:99px;background:#fff;font-weight:500;cursor:pointer}
 .btn:hover{background:var(--beige)}.btn[aria-pressed=true]{background:var(--rose)}
 .btn.pri{background:var(--wine);border-color:var(--wine);color:#fff}.btn.pri:hover{background:#7c464f}.btn:disabled{opacity:.5}
-form{max-width:460px;display:grid;gap:16px}label{display:grid;gap:6px;font-weight:500}label small{font-weight:400;color:var(--soft)}
-input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--rose2);border-radius:14px;background:#fff}
-.err{color:#9c2b36;font-weight:500}.err:empty{display:none}
-ol{margin:0;padding-left:20px;display:grid;gap:6px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
-.kpi,.card{border:1px solid var(--line);border-radius:20px;padding:18px}.kpi b{display:block;font-weight:600;font-size:clamp(26px,6vw,38px);line-height:1.15}
+form{max-width:420px;display:grid;gap:16px}label{display:grid;gap:6px;font-weight:500}
+input[type=password]{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--rose2);border-radius:14px;background:#fff}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;padding:12px 0;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--wine)}
+.err{color:#9c2b36;font-weight:500}.err:empty{display:none}#panel .err{margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
+.kpi,.card{border:1px solid var(--line);border-radius:20px;padding:18px}.kpi b{display:block;font-weight:600;font-size:clamp(28px,6vw,38px);line-height:1.15}
 .kpi span{color:var(--soft);font-size:14px}
 #read{min-height:24px;margin:8px 0;color:var(--soft)}
 #chart{display:flex;align-items:flex-end;gap:2px;height:200px;border-bottom:1px solid var(--rose2)}
@@ -35,8 +35,6 @@ ol{margin:0;padding-left:20px;display:grid;gap:6px}
 #chart i{display:block;width:100%;max-width:24px;background:var(--wine);border-radius:4px 4px 0 0}
 #chart button:hover i,#chart button:focus i{background:var(--gold)}
 .axis{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:14px 0 24px}
-.li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.li span{overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:6px 0;border-top:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
 summary{cursor:pointer;padding:10px 0}
 </style>
@@ -44,139 +42,83 @@ summary{cursor:pointer;padding:10px 0}
 <body>
 <header><div class="wrap"><h1>Panel de visitas</h1><p class="soft">Outfit Match</p></div></header>
 <main class="wrap">
-
-<form id="setup" hidden>
-  <h2>Conecta tu contador</h2>
-  <p class="soft">Solo se hace una vez en cada dispositivo. Los datos se guardan cifrados aquí, con tu contraseña.</p>
-  <ol class="soft">
-    <li>Entra en tu cuenta de GoatCounter.</li>
-    <li>Abre tu usuario y luego la sección API.</li>
-    <li>Crea una clave con permiso solo para leer estadísticas y pégala aquí.</li>
-  </ol>
-  <label>Code de GoatCounter<input id="s-code" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
-  <label>Clave API<input id="s-token" type="password" autocomplete="off" required></label>
-  <label>Contraseña del panel<input id="s-p1" type="password" autocomplete="new-password" minlength="10" required><small>Mínimo 10 caracteres. No se puede recuperar.</small></label>
-  <label>Repite la contraseña<input id="s-p2" type="password" autocomplete="new-password" required></label>
+<form id="login">
+  <label>Contraseña<input id="pass" type="password" autocomplete="current-password" required autofocus></label>
   <p class="err" role="alert"></p>
-  <button class="btn pri">Guardar y entrar</button>
+  <button class="btn pri" id="enter">Entrar</button>
 </form>
-
-<form id="login" hidden>
-  <h2>Escribe tu contraseña</h2>
-  <label>Contraseña del panel<input id="l-p" type="password" autocomplete="current-password" required></label>
-  <p class="err" role="alert"></p>
-  <button class="btn pri">Entrar</button>
-  <button class="btn" type="button" id="forget">La he olvidado: volver a conectar</button>
-</form>
-
 <section id="panel" hidden>
-  <div class="row" id="ranges">
-    <button class="btn" data-d="7">7 días</button><button class="btn" data-d="30">30 días</button><button class="btn" data-d="90">90 días</button>
-    <button class="btn" id="reload">Actualizar</button><button class="btn" id="lock">Cerrar</button>
-  </div>
-  <p class="err" role="alert" style="margin-top:14px"></p>
+  <div class="row"><button class="btn" data-d="7">7 días</button><button class="btn" data-d="30">30 días</button><button class="btn" id="reload">Actualizar</button><button class="btn" id="lock">Cerrar</button></div>
+  <p class="err" role="alert"></p>
   <div id="data">
-    <div class="kpis"><div class="kpi"><b id="k-today">–</b><span>Hoy</span></div><div class="kpi"><b id="k-yest">–</b><span>Ayer</span></div><div class="kpi"><b id="k-total">–</b><span id="k-label">Total</span></div></div>
-    <div class="card"><h2>Visitantes por día</h2><p id="read" aria-live="polite"></p><div id="chart"></div><div class="axis"><span id="a0"></span><span id="a1"></span></div>
-      <details><summary>Ver en tabla</summary><table><thead><tr><th>Día</th><th>Visitantes</th></tr></thead><tbody id="tbody"></tbody></table></details></div>
-    <div class="grid" id="lists"></div>
+    <div class="kpis">
+      <div class="kpi"><b id="k-hoy">–</b><span>Hoy</span></div><div class="kpi"><b id="k-ayer">–</b><span>Ayer</span></div>
+      <div class="kpi"><b id="k-total">–</b><span>Visitas en total</span></div><div class="kpi"><b id="k-nuevos">–</b><span>Navegadores distintos</span></div>
+      <div class="kpi"><b id="k-tactil">–</b><span>Desde móvil o tablet</span></div><div class="kpi"><b id="k-ordenador">–</b><span>Desde ordenador</span></div>
+    </div>
+    <div class="card"><h2>Visitas por día</h2><p id="read" aria-live="polite"></p><div id="chart"></div><div class="axis"><span id="a0"></span><span>Hoy</span></div>
+      <details><summary>Ver en tabla</summary><table><thead><tr><th>Día</th><th>Visitas</th></tr></thead><tbody id="tbody"></tbody></table></details></div>
   </div>
+  <label class="chk"><input type="checkbox" id="mine">No contar mis visitas desde este navegador</label>
 </section>
 </main>
 <script>
 'use strict';
-const $ = s => document.querySelector(s), KEY = 'visitas-panel', ROUNDS = 600000;
-const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-let cfg = null, days = 30, run = 0;
+const BLOB = '/Ouw4gmxz0QD4rQ9qEVt2Q==.cMJLTiu+Y02qbWc4NWymTw==.SrDOVkhIsk8pdZ/VTTzB+v5nI/WllemANllzm9wpLxU=', ROUNDS = 600000, API = 'https://abacus.jasoncameron.dev/get/';
+const $ = s => document.querySelector(s), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), wait = ms => new Promise(r => setTimeout(r, ms));
+let ns = null, days = 7, run = 0; const old = {};
 
-async function key(pass, salt) {
+async function unlock(pass) {
+  const [s, i, d] = BLOB.split('.').map(un);
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ROUNDS }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: s, iterations: ROUNDS }, k, { name: 'AES-CBC', length: 256 }, false, ['decrypt']);
+  try { const t = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: i }, key, d)); return t.startsWith('ok:') ? t.slice(3) : null; } catch { return null; }
 }
-async function seal(o, pass) {
-  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  const d = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(pass, salt), new TextEncoder().encode(JSON.stringify(o)));
-  return JSON.stringify({ s: b64(salt), i: b64(iv), d: b64(d) });
+async function count(k) {
+  for (let n = 0; n < 8; n++) {
+    let r;
+    try { r = await fetch(API + ns + '/' + k, { cache: 'no-store', credentials: 'omit' }); } catch { throw Error('No se puede conectar con el contador. Revisa tu conexión y pulsa Actualizar.'); }
+    if (r.status === 404) return 0;
+    if (r.ok) return (await r.json()).value || 0;
+    if (r.status !== 429) throw Error('El contador no responde bien ahora mismo. Prueba en unos minutos.');
+    await wait(1500);
+  }
+  throw Error('El contador está ocupado. Espera un momento y pulsa Actualizar.');
 }
-async function open_(txt, pass) {
-  const b = JSON.parse(txt);
-  const d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un(b.i) }, await key(pass, un(b.s)), un(b.d));
-  return JSON.parse(new TextDecoder().decode(d));
-}
-
-function show(id) { for (const x of ['setup', 'login', 'panel']) $('#' + x).hidden = x !== id; const i = $('#' + id + ' input'); if (i) i.focus(); }
-const start = () => show(localStorage.getItem(KEY) ? 'login' : 'setup');
-const err = (id, m) => { $('#' + id + ' .err').textContent = m || ''; };
-const wait = ms => new Promise(r => setTimeout(r, ms));
-
-async function api(c, path, q) {
-  let r;
-  try { r = await fetch(`https://${c.code}.goatcounter.com/api/v0/${path}?${new URLSearchParams(q || {})}`, { headers: { Authorization: 'Bearer ' + c.token, 'Content-Type': 'application/json' } }); }
-  catch { throw Error('No se puede conectar con el contador. Revisa el Code y tu conexión.'); }
-  if (r.status === 401 || r.status === 403) throw Error('La clave API no es válida o no tiene permiso para leer estadísticas.');
-  if (r.status === 429) throw Error('Demasiadas consultas seguidas. Espera unos segundos y pulsa Actualizar.');
-  if (!r.ok) throw Error('El contador ha respondido con un error (' + r.status + '). Revisa el Code.');
-  return r.json();
-}
-
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const nice = s => new Date(s + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
-const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-const SIZES = { phone: 'Móvil', largephone: 'Móvil grande', tablet: 'Tablet', desktop: 'Ordenador', desktophd: 'Ordenador grande', unknown: 'Desconocido' };
-const LISTS = [['locations', 'Países'], ['sizes', 'Dispositivos'], ['toprefs', 'Desde dónde llegan'], ['systems', 'Sistemas']];
+const el = (t, x) => { const e = document.createElement(t); if (x != null) e.textContent = x; return e; };
 
 async function load() {
-  const me = ++run, c = cfg; err('panel', '');
+  const me = ++run; $('#panel .err').textContent = '';
   document.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === days));
   $('#reload').disabled = true; $('#data').style.opacity = .5;
   try {
-    const a = new Date(); a.setHours(0, 0, 0, 0); a.setDate(a.getDate() - days + 1);
-    const z = new Date(); z.setMinutes(0, 0, 0); z.setHours(z.getHours() + 1);
-    const h = d => d.toISOString().slice(0, 19) + 'Z', q = { start: h(a), end: h(z) };
-    const t = await api(c, 'stats/total', q); if (me !== run) return;
-    const by = Object.fromEntries((t.stats || []).map(x => [x.day.slice(0, 10), x.daily || 0])), l = [];
-    for (let i = 0; i < days; i++) { const d = new Date(a); d.setDate(d.getDate() + i); l.push([iso(d), by[iso(d)] || 0]); }
-    $('#k-today').textContent = l[days - 1][1]; $('#k-yest').textContent = l[days - 2][1]; $('#k-total').textContent = t.total || 0; $('#k-label').textContent = 'Últimos ' + days + ' días';
-    const max = Math.max(1, ...l.map(x => x[1])), say = ([d, n]) => `${nice(d)}: ${n} ${n === 1 ? 'visitante' : 'visitantes'}`;
-    $('#read').textContent = t.total ? 'Pasa por encima o toca una barra para ver el día.' : 'Todavía no hay visitas en estos días.';
-    $('#chart').replaceChildren(...l.map(x => { const b = el('button'), i = el('i'); b.type = 'button'; b.setAttribute('aria-label', say(x)); i.style.height = x[1] ? Math.max(3, x[1] / max * 100) + '%' : '0'; b.append(i); b.onmouseenter = b.onfocus = b.onclick = () => { $('#read').textContent = say(x); }; return b; }));
-    $('#a0').textContent = nice(l[0][0]); $('#a1').textContent = 'Hoy';
-    $('#tbody').replaceChildren(...l.slice().reverse().map(([d, n]) => { const r = el('tr'); r.append(el('td', '', nice(d)), el('td', '', n)); return r; }));
-    const cards = [];
-    for (const [p, title] of LISTS) {
-      await wait(300); const r = await api(c, 'stats/' + p, { ...q, limit: 6 }); if (me !== run) return;
-      const k = el('div', 'card'); k.append(el('h2', '', title)); const s = r.stats || [];
-      if (!s.length) k.append(el('p', 'soft', 'Sin datos todavía.'));
-      for (const x of s) { const o = el('div', 'li'); o.append(el('span', '', (p === 'sizes' && SIZES[x.id]) || x.name || (p === 'toprefs' ? 'Entrada directa' : 'Desconocido')), el('b', '', x.count)); k.append(o); }
-      cards.push(k);
-    }
-    $('#lists').replaceChildren(...cards);
-  } catch (e) { if (me === run) err('panel', e.message); }
+    const l = Array.from({ length: days }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - days + 1 + i); return iso(d); });
+    const totals = ['total', 'nuevos', 'tactil', 'ordenador'];
+    const [tv, dv] = await Promise.all([Promise.all(totals.map(count)), Promise.all(l.map(async (d, i) => old[d] ?? (d = await count('dia-' + d), i < days - 2 && (old[l[i]] = d), d)))]);
+    if (me !== run) return;
+    totals.forEach((k, i) => { $('#k-' + k).textContent = tv[i]; });
+    $('#k-hoy').textContent = dv[days - 1]; $('#k-ayer').textContent = dv[days - 2];
+    const max = Math.max(1, ...dv), say = i => `${nice(l[i])}: ${dv[i]} ${dv[i] === 1 ? 'visita' : 'visitas'}`;
+    $('#read').textContent = dv.some(Boolean) ? 'Toca una barra para ver ese día.' : 'Todavía no hay visitas en estos días.';
+    $('#chart').replaceChildren(...dv.map((n, i) => { const b = el('button'), x = el('i'); b.type = 'button'; b.setAttribute('aria-label', say(i)); x.style.height = n ? Math.max(3, n / max * 100) + '%' : '0'; b.append(x); b.onmouseenter = b.onfocus = b.onclick = () => { $('#read').textContent = say(i); }; return b; }));
+    $('#a0').textContent = nice(l[0]);
+    $('#tbody').replaceChildren(...l.map((d, i) => { const r = el('tr'); r.append(el('td', nice(d)), el('td', dv[i])); return r; }).reverse());
+  } catch (e) { if (me === run) $('#panel .err').textContent = e.message; }
   finally { if (me === run) { $('#reload').disabled = false; $('#data').style.opacity = 1; } }
 }
-
-$('#setup').onsubmit = async e => {
-  e.preventDefault(); err('setup', '');
-  const code = $('#s-code').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, ''), token = $('#s-token').value.trim(), p = $('#s-p1').value;
-  if (!/^[a-z0-9-]+$/.test(code)) return err('setup', 'El Code solo lleva letras, números y guiones.');
-  if (p !== $('#s-p2').value) return err('setup', 'Las contraseñas no coinciden.');
-  const b = $('#setup .pri'); b.disabled = true;
-  try {
-    const c = { code, token }, d = new Date(); d.setMinutes(0, 0, 0);
-    await api(c, 'stats/total', { start: d.toISOString().slice(0, 19) + 'Z' });
-    localStorage.setItem(KEY, await seal(c, p)); $('#setup').reset(); cfg = c; show('panel'); load();
-  } catch (x) { err('setup', x.message); } finally { b.disabled = false; }
-};
 $('#login').onsubmit = async e => {
-  e.preventDefault(); err('login', ''); const b = $('#login .pri'); b.disabled = true;
-  try { cfg = await open_(localStorage.getItem(KEY), $('#l-p').value); $('#login').reset(); show('panel'); load(); }
-  catch { err('login', 'Contraseña incorrecta.'); $('#l-p').select(); } finally { b.disabled = false; }
+  e.preventDefault(); const b = $('#enter'), m = $('#login .err'); m.textContent = ''; b.disabled = true; b.textContent = 'Comprobando…';
+  const t = await unlock($('#pass').value.trim()); b.disabled = false; b.textContent = 'Entrar';
+  if (!t) { m.textContent = 'Contraseña incorrecta.'; return $('#pass').select(); }
+  ns = t; $('#pass').value = ''; $('#login').hidden = true; $('#panel').hidden = false; load();
 };
-$('#forget').onclick = () => { if (confirm('Se borrará la conexión guardada en este dispositivo. Tus visitas no se pierden. ¿Continuar?')) { localStorage.removeItem(KEY); start(); } };
-$('#lock').onclick = () => { cfg = null; run++; for (const i of ['#chart', '#lists', '#tbody']) $(i).replaceChildren(); for (const i of ['#k-today', '#k-yest', '#k-total']) $(i).textContent = '–'; start(); };
+$('#lock').onclick = () => location.reload();
 $('#reload').onclick = load;
 document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { days = +b.dataset.d; load(); });
-start();
+$('#mine').checked = !!localStorage.getItem('visitas-no-contar');
+$('#mine').onchange = e => e.target.checked ? localStorage.setItem('visitas-no-contar', '1') : localStorage.removeItem('visitas-no-contar');
 </script>
 </body>
 </html>
